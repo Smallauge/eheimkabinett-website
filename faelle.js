@@ -46,7 +46,7 @@ function renderFaelle(root,limit){
       ? gate+btn('Lösung zeigen','data-play="'+esc(f.loesung)+'"')+NOTE
       : f.loesungText
       ? gate+btn('Lösung zeigen','data-reveal','→')
-      : SHUT+'<h3>Die Lösung folgt.</h3><p>Dieser Fall ist noch offen. Schreib deine Lösung in die Kommentare und folge uns, damit du die Auflösung nicht verpasst.</p><a class="play line" href="index.html#folgen">Folgen<i aria-hidden="true">→</i></a>';
+      : SHUT+'<h3>Die Lösung folgt.</h3><p>Dieser Fall ist noch offen. Schreib deine Lösung in die Kommentare und folge uns, damit du die Auflösung nicht verpasst.</p><a class="play line" href="#folgen">Zu den Kanälen<i aria-hidden="true">↓</i></a>';
     var where='<li>Auch auf</li>'+Object.keys(f.links).map(function(k){return '<li><a href="'+esc(f.links[k])+'" rel="noopener">'+esc(k)+'</a></li>';}).join('');
 
     var el=document.createElement('article');
@@ -106,7 +106,9 @@ function initEye(){
   function aim(x,y){var r=eye.getBoundingClientRect(),dx=x-(r.left+r.width/2),dy=y-(r.top+r.height/2),d=Math.hypot(dx,dy)||1,k=Math.min(1,d/260);look.style.transform='translate('+(dx/d*13*k).toFixed(2)+'px,'+(dy/d*8*k).toFixed(2)+'px)';}
   window.addEventListener('pointermove',function(e){aim(e.clientX,e.clientY);},{passive:true});
   function set(shut){clearTimeout(T);lid.classList.remove('blink');lid.classList.toggle('shut',shut);if(shut)T=setTimeout(function(){set(false);},1600);}
-  eye.addEventListener('click',function(e){e.preventDefault();set(!lid.classList.contains('shut'));});
+  var home=/(^|\/)(index\.html)?$/.test(location.pathname);
+  // Startseite: Auge schließt sich und geht wieder auf. Unterseiten: Auge zwinkert und führt zur Startseite.
+  eye.addEventListener('click',function(e){if(home){e.preventDefault();set(!lid.classList.contains('shut'));}else{lid.classList.add('shut');}});
   function wink(){if(lid.classList.contains('shut'))return;lid.classList.remove('blink');requestAnimationFrame(function(){requestAnimationFrame(function(){lid.classList.add('blink');});});}
   // zwinkert alle 1,8 bis 4,2 Sekunden, ab und zu doppelt
   (function loop(d){if(reduce)return;setTimeout(function(){wink();if(Math.random()<.3)setTimeout(wink,380);loop(1800+Math.random()*2400);},d);})(1500);

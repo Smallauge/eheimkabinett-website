@@ -36,15 +36,43 @@ h1 em{font-style:normal;color:transparent;-webkit-text-stroke:.018em var(--ink)}
 .go{display:inline-flex;align-items:center;gap:14px;min-height:56px;padding:0 8px 0 24px;border-radius:99px;background:var(--ink);color:var(--bg);text-decoration:none;white-space:nowrap}
 .go i{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--bg);color:var(--ink);font-style:normal;transition:transform .25s}
 .go:hover i{transform:translateY(3px)}
-.what{padding:clamp(72px,14vh,170px) var(--pad);border-top:1px solid var(--line)}
-.what h2{font-weight:600;font-size:clamp(48px,10.5vw,190px);line-height:.84;letter-spacing:-.06em;margin:14px 0 0}
-.what .lead{max-width:30em;margin:clamp(22px,4vh,44px) 0 0;font-size:clamp(17px,1.7vw,26px);line-height:1.35;letter-spacing:-.015em;color:#E4E4E1}
-.what ol{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:clamp(40px,8vh,96px) 0 0;padding:0;list-style:none;border-top:1px solid var(--line-2)}
-.what li{padding:22px clamp(16px,2.4vw,36px) 0 0}
-.what li+li{border-left:1px solid var(--line);padding-left:clamp(16px,2.4vw,36px)}
-.what h3{font-weight:600;font-size:clamp(26px,3.2vw,52px);letter-spacing:-.045em;line-height:1;margin:clamp(18px,5vh,64px) 0 10px}
-.what li p{margin:0;color:#BDBDBA;max-width:22em}
-@media (max-width:860px){.what ol{grid-template-columns:1fr}.what li+li{border-left:0;padding-left:0;border-top:1px solid var(--line);margin-top:22px}.what h3{margin-top:14px}}
+.ticker{overflow:hidden;border-top:1px solid var(--line);padding:16px 0;white-space:nowrap;color:var(--mute)}
+.ticker div{display:inline-block;animation:tick 38s linear infinite}
+.ticker span{margin:0 22px}.ticker b{font-weight:400;color:var(--ink)}
+@keyframes tick{to{transform:translateX(-50%)}}
+.what{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center;padding:clamp(56px,10vh,130px) var(--pad);border-top:1px solid var(--line)}
+.what h2{font-weight:600;font-size:clamp(48px,7.6vw,150px);line-height:.84;letter-spacing:-.06em;margin:14px 0 0}
+.what h2 em{font-style:normal;color:transparent;-webkit-text-stroke:.016em var(--ink);letter-spacing:-.025em}
+.what .lead{max-width:26em;margin:clamp(20px,3.5vh,40px) 0 0;font-size:clamp(17px,1.5vw,24px);line-height:1.35;letter-spacing:-.015em;color:#E4E4E1}
+/* Bild mit Taschenlampe: dunkel, der Lichtkegel folgt dem Zeiger */
+.torch{position:relative;margin:0;aspect-ratio:4/5;max-height:82svh;width:100%;border-radius:6px;overflow:hidden;background:#000;cursor:crosshair;--x:62%;--y:38%;touch-action:pan-y}
+.torch .dim,.torch .lit{position:absolute;inset:0;background:url(ermittler.webp) center/cover}
+.torch .dim{filter:grayscale(1) brightness(.34) contrast(1.15)}
+.torch .lit{filter:saturate(.8) brightness(1.12);-webkit-mask-image:radial-gradient(circle at var(--x) var(--y),#000 0,rgba(0,0,0,.55) 15%,transparent 34%);mask-image:radial-gradient(circle at var(--x) var(--y),#000 0,rgba(0,0,0,.55) 15%,transparent 34%)}
+.torch.auto{animation:roam 11s ease-in-out infinite alternate}
+@property --x{syntax:"<percentage>";inherits:true;initial-value:62%}
+@property --y{syntax:"<percentage>";inherits:true;initial-value:38%}
+@keyframes roam{0%{--x:24%;--y:30%}35%{--x:70%;--y:26%}70%{--x:52%;--y:62%}100%{--x:82%;--y:46%}}
+.torch figcaption{position:absolute;inset:auto 0 0 0;display:flex;justify-content:space-between;gap:12px;padding:14px 16px;background:linear-gradient(0deg,rgba(0,0,0,.75),transparent);color:#CFCFCC}
+.torch .corner{position:absolute;width:18px;height:18px;border:1px solid var(--line-2)}
+.torch .corner.a{top:12px;left:12px;border-right:0;border-bottom:0}.torch .corner.b{top:12px;right:12px;border-left:0;border-bottom:0}
+.steps{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(10px,1.4vw,20px);margin:clamp(8px,3vh,40px) 0 0;padding:0;list-style:none;counter-reset:s}
+.steps li{position:relative;counter-increment:s;padding:clamp(20px,2.4vw,34px);min-height:clamp(230px,30vw,380px);display:flex;flex-direction:column;justify-content:flex-end;border:1px solid var(--line);border-radius:6px;background:rgba(255,255,255,.025);overflow:hidden;transition:background .3s,border-color .3s,transform .4s cubic-bezier(.2,.8,.2,1)}
+.steps li::before{content:counter(s);position:absolute;top:-.14em;right:.04em;font-weight:600;font-size:clamp(150px,21vw,340px);line-height:.8;letter-spacing:-.07em;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.16);transition:-webkit-text-stroke-color .3s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.steps li:hover{background:rgba(255,255,255,.06);border-color:var(--line-2);transform:translateY(-6px)}
+.steps li:hover::before{-webkit-text-stroke-color:rgba(255,255,255,.4);transform:translate(-8px,6px)}
+.ic{position:absolute;top:clamp(18px,2.2vw,30px);left:clamp(20px,2.4vw,34px);display:grid;place-items:center;width:clamp(52px,5vw,72px);height:clamp(52px,5vw,72px);border-radius:50%;border:1px solid var(--line-2);background:rgba(10,10,11,.5);transition:background .3s,color .3s,transform .5s cubic-bezier(.2,.8,.2,1)}
+.ic svg{width:46%;height:46%;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.steps li:hover .ic{background:var(--ink);color:var(--bg);transform:rotate(-8deg) scale(1.06)}
+.steps h3{position:relative;font-weight:600;font-size:clamp(28px,3.2vw,54px);letter-spacing:-.045em;line-height:1;margin:0 0 10px}
+.steps p{position:relative;margin:0;color:#BDBDBA;max-width:22em}
+.more{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:18px;padding:clamp(28px,5vh,56px) var(--pad);border-top:1px solid var(--line)}
+.more p{margin:0;font-weight:600;font-size:clamp(26px,3.6vw,60px);letter-spacing:-.045em;line-height:1}
+.rv{opacity:0;transform:translateY(34px);transition:opacity .8s,transform .9s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}.steps li.rv:nth-child(2){transition-delay:.1s}.steps li.rv:nth-child(3){transition-delay:.2s}
+.steps li.rv.in:hover{transform:translateY(-6px);transition-delay:0s}
+@media (max-width:860px){.what{grid-template-columns:1fr}.torch{aspect-ratio:4/4.4}.steps{grid-template-columns:1fr}.steps li{min-height:210px}.more .go{width:100%;justify-content:space-between}}
+@media (prefers-reduced-motion:reduce){.ticker div,.torch.auto{animation:none}.rv{opacity:1;transform:none}}
 @media (max-width:860px){.hero-foot{grid-template-columns:1fr}.now{display:none}.go{justify-content:space-between}}
 </style>
 </head>
@@ -62,7 +90,7 @@ h1 em{font-style:normal;color:transparent;-webkit-text-stroke:.018em var(--ink)}
         <path class="lidp" d="M6 100 Q100 172 194 100 Q100 158 6 100 Z" fill="#C9A45C"/>
       </g>
     </svg><b>GEHEIMKABINETT</b></a>
-  <nav class="mono"><a href="faelle.html">Fälle</a><a href="index.html#folgen">Folgen</a></nav>
+  <nav class="mono"><a href="index.html" aria-current="page">Start</a><a href="faelle.html">Fälle</a></nav>
 </header>
 <main>
 <section class="hero" id="hero">
@@ -76,17 +104,25 @@ h1 em{font-style:normal;color:transparent;-webkit-text-stroke:.018em var(--ink)}
     <a class="go mono" href="#was">Worum geht es?<i aria-hidden="true">↓</i></a>
   </div>
 </section>
+<div class="ticker mono" aria-hidden="true"><div><span>Ansehen</span><span>·</span><span><b>Lösen</b></span><span>·</span><span>Auflösen</span><span>·</span><span><b>Jeder Fall ein Rätsel</b></span><span>·</span><span>Ansehen</span><span>·</span><span><b>Lösen</b></span><span>·</span><span>Auflösen</span><span>·</span><span><b>Jeder Fall ein Rätsel</b></span><span>·</span><span>Ansehen</span><span>·</span><span><b>Lösen</b></span><span>·</span><span>Auflösen</span><span>·</span><span><b>Jeder Fall ein Rätsel</b></span><span>·</span><span>Ansehen</span><span>·</span><span><b>Lösen</b></span><span>·</span><span>Auflösen</span><span>·</span><span><b>Jeder Fall ein Rätsel</b></span><span>·</span><span>Ansehen</span><span>·</span><span><b>Lösen</b></span><span>·</span><span>Auflösen</span><span>·</span><span><b>Jeder Fall ein Rätsel</b></span><span>·</span><span>Ansehen</span><span>·</span><span><b>Lösen</b></span><span>·</span><span>Auflösen</span><span>·</span><span><b>Jeder Fall ein Rätsel</b></span><span>·</span><span>Ansehen</span><span>·</span><span><b>Lösen</b></span><span>·</span><span>Auflösen</span><span>·</span><span><b>Jeder Fall ein Rätsel</b></span><span>·</span><span>Ansehen</span><span>·</span><span><b>Lösen</b></span><span>·</span><span>Auflösen</span><span>·</span><span><b>Jeder Fall ein Rätsel</b></span><span>·</span></div></div>
 <section class="what" id="was">
-  <p class="mono mute">Was ist das hier?</p>
-  <h2>Du bist<br>der Ermittler.</h2>
-  <p class="lead">Das Geheimkabinett sind kurze Kriminalfälle zum Mitraten. Jedes Video zeigt dir alles, was du brauchst. Die Lösung steckt im Bild. Du musst sie nur sehen.</p>
-  <ol>
-    <li><span class="mono mute">01</span><h3>Ansehen</h3><p>Ein Fall, unter einer Minute. Alle Hinweise stecken im Video.</p></li>
-    <li><span class="mono mute">02</span><h3>Lösen</h3><p>Pausieren, zurückspulen, kombinieren. Dann schreibst du deine Lösung in die Kommentare.</p></li>
-    <li><span class="mono mute">03</span><h3>Auflösen</h3><p>Wenig später steht die Auflösung hier, direkt neben dem Fall.</p></li>
+  <figure class="torch auto rv" id="torch">
+    <div class="dim"></div><div class="lit"></div><i class="corner a"></i><i class="corner b"></i>
+    <figcaption class="mono"><span>Beweislage</span><span id="torchhint">Leuchte mit dem Zeiger</span></figcaption>
+  </figure>
+  <div class="rv">
+    <p class="mono mute">Was ist das hier?</p>
+    <h2>Du bist<br>der <em>Ermittler.</em></h2>
+    <p class="lead">Das Geheimkabinett sind kurze Kriminalfälle zum Mitraten. Jedes Video zeigt dir alles, was du brauchst. Die Lösung steckt im Bild. Du musst sie nur sehen.</p>
+  </div>
+  <ol class="steps">
+    <li class="rv"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/></svg></span><h3>Ansehen</h3><p>Ein Fall, unter einer Minute. Alle Hinweise stecken im Video.</p></li>
+    <li class="rv"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/><path d="M8 10.5a2.5 2.5 0 0 1 2.5-2.5"/></svg></span><h3>Lösen</h3><p>Pausieren, zurückspulen, kombinieren. Dann schreibst du deine Lösung in die Kommentare.</p></li>
+    <li class="rv"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="4"/><path d="M10.4 12.6 20 3"/><path d="m16 7 3 3"/><path d="m13.5 9.5 2 2"/></svg></span><h3>Auflösen</h3><p>Wenig später steht die Auflösung hier, direkt neben dem Fall.</p></li>
   </ol>
 </section>
 <div id="faelle"></div>
+<div class="more"><p id="moretxt">Alle Fälle im Archiv.</p><a class="go mono" href="faelle.html">Alle Fälle &amp; Lösungen<i aria-hidden="true">→</i></a></div>
 <section class="follow" id="folgen">
   <h2>Keine Lösung verpassen.</h2>
   <ul>
@@ -104,9 +140,22 @@ h1 em{font-style:normal;color:transparent;-webkit-text-stroke:.018em var(--ink)}
 </footer>
 <script src="faelle.js"></script>
 <script>
-renderFaelle(document.getElementById('faelle'));
+renderFaelle(document.getElementById('faelle'),1);
+document.getElementById('moretxt').textContent='Noch '+(FAELLE.length-1)+' weitere Fälle im Archiv.';
 document.getElementById('count').textContent=FAELLE.length+' Fälle im Archiv';
 initEye();
+(function(){ // Einblenden beim Scrollen
+  var els=document.querySelectorAll('.rv');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in');});return;}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.15});
+  els.forEach(function(e){io.observe(e);});
+})();
+(function(){ // Taschenlampe: folgt Zeiger oder Finger, sonst wandert sie von selbst
+  var t=document.getElementById('torch'),idle;
+  if(window.matchMedia('(hover:none)').matches)document.getElementById('torchhint').textContent='Leuchte mit dem Finger';
+  function move(e){var r=t.getBoundingClientRect();t.classList.remove('auto');t.style.setProperty('--x',((e.clientX-r.left)/r.width*100).toFixed(1)+'%');t.style.setProperty('--y',((e.clientY-r.top)/r.height*100).toFixed(1)+'%');clearTimeout(idle);idle=setTimeout(function(){t.style.removeProperty('--x');t.style.removeProperty('--y');t.classList.add('auto');},4000);}
+  t.addEventListener('pointermove',move,{passive:true});t.addEventListener('pointerdown',move,{passive:true});
+})();
 (function(){ // Hintergrundfilm: passend zum Format; startet notfalls bei der ersten Berührung (z. B. Stromsparmodus)
   var v=document.getElementById('bg');
   if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){v.remove();return;}
