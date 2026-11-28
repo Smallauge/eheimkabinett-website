@@ -65,7 +65,7 @@
 <script src="faelle.js"></script>
 <script>
 renderFaelle(document.getElementById('faelle'));initEye();
-(function(){var o=FAELLE.filter(function(f){return !(f.loesung||f.loesungText);}).length;document.getElementById('count').textContent=FAELLE.length+' Fälle · '+o+' offen';})();
+(function(){var o=FAELLE.filter(function(f){return !(f.loesung||f.loesungVideo||f.loesungText);}).length;document.getElementById('count').textContent=FAELLE.length+' Fälle · '+o+' offen';})();
 </script>
 </body>
 </html>
